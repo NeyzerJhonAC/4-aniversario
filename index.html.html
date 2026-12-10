@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neyzer y Jaqui | 4to Aniversario</title>
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond y Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07060a',
+              900: '#0e0b14',
+              800: '#161121',
+            },
+            royal: {
+              700: '#6d28d9',
+              600: '#9333ea',
+              300: '#c084fc',
+            },
+            crimson: {
+              600: '#dc2626',
+              500: '#e11d48',
+              400: '#ff3b5c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       ESTILOS BASE Y PALETA NEGRO, MORADO Y ROJO CARMESÍ
+    ===================================================================== */
+    html, body {
+      background-color: #07060a;
+      color: #f5f0ff;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Resplandores ambientales sutiles en el fondo */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(109, 40, 217, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 88% 24%, rgba(225, 29, 72, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 78%, rgba(147, 51, 234, 0.15) 0%, transparent 55%),
+        radial-gradient(circle at 20% 92%, rgba(220, 38, 38, 0.13) 0%, transparent 40%);
+    }
+
+    /* Glassmorphism oscuro elegante */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(22, 17, 33, 0.74), rgba(14, 11, 20, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(192, 132, 252, 0.18);
+      box-shadow:
+        0 12px 38px -12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(192, 132, 252, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(225, 29, 72, 0.42);
+      box-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.88),
+        0 0 26px -6px rgba(147, 51, 234, 0.28),
+        0 0 18px -6px rgba(225, 29, 72, 0.24);
+    }
+
+    /* Texto degradado elegante */
+    .text-gradient-love {
+      background: linear-gradient(120deg, #ffffff 0%, #c084fc 42%, #ff3b5c 85%, #e11d48 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Línea fina degradada morado -> rojo */
+    .accent-line {
+      height: 2px;
+      background: linear-gradient(90deg, #6d28d9 0%, #9333ea 45%, #e11d48 80%, #ff3b5c 100%);
+    }
+
+    /* Barra de progreso de la línea del tiempo */
+    .timeline-fill {
+      background: linear-gradient(90deg, #6d28d9 0%, #9333ea 45%, #e11d48 80%, #ff3b5c 100%);
+      box-shadow: 0 0 18px rgba(225, 29, 72, 0.65), 0 0 26px rgba(147, 51, 234, 0.45);
+    }
+
+    /* Borde degradado para la carta y el marco de la foto */
+    .gradient-frame {
+      position: relative;
+      border-radius: 1.75rem;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.7), rgba(225, 29, 72, 0.7), rgba(109, 40, 217, 0.45), rgba(255, 59, 92, 0.65));
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.9),
+        0 0 38px -10px rgba(147, 51, 234, 0.24),
+        0 0 32px -10px rgba(225, 29, 72, 0.22);
+    }
+
+    .gradient-frame-inner {
+      background: radial-gradient(circle at top center, rgba(28, 17, 42, 0.94), rgba(11, 8, 16, 0.98) 68%);
+      border-radius: calc(1.75rem - 1.5px);
+    }
+
+    /* Botón principal con brillo suave */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(225, 29, 72, 0.4), 0 0 30px rgba(109, 40, 217, 0.28);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(255, 59, 92, 0.68), 0 0 44px rgba(147, 51, 234, 0.48);
+      }
+    }
+
+    .btn-love {
+      background: linear-gradient(135deg, #6d28d9 0%, #9333ea 35%, #e11d48 100%);
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-love:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-love:active {
+      transform: scale(0.96);
+    }
+
+    /* Animaciones de aparición al hacer scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Aparición del título final en la intro */
+    .hero-reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .hero-reveal.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Expansión suave del mensaje oculto en las tarjetas editoriales */
+    .pillar-extra {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+
+    .pillar-card.is-open .pillar-extra,
+    .pillar-card:hover .pillar-extra {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .pillar-extra-inner {
+      overflow: hidden;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07060a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #6d28d9, #e11d48);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson-500/40 selection:text-white">
+
+  <!-- Fondo ambiental y canvas de partículas -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true"></canvas>
+
+  <main class="relative z-10 w-full">
+
+    <!-- =====================================================================
+         SECCIÓN 1: ANIMACIÓN INICIAL (INTRO DINÁMICA)
+    ====================================================================== -->
+    <section id="inicio" class="min-h-[100dvh] w-full flex flex-col items-center justify-center px-5 py-10 relative">
+      <div class="w-full max-w-2xl mx-auto text-center flex flex-col items-center">
+
+        <!-- Etiqueta superior -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card text-[11px] sm:text-xs tracking-[0.22em] uppercase text-royal-300 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson-400 animate-pulse"></span>
+          <span>Neyzer &amp; Jaqui</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-royal-300 animate-pulse"></span>
+        </div>
+
+        <!-- Panel animado de fechas (2022 -> 2026) -->
+        <div class="w-full glass-card rounded-3xl p-5 sm:p-7 mb-8 relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-royal-300/75 font-medium">Nuestra Línea del Tiempo</span>
+            <span id="milestoneBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-royal-700/35 border border-royal-300/30 text-royal-300 min-h-[26px]">
+              El comienzo de nuestra historia
+            </span>
+          </div>
+
+          <!-- Fecha animada -->
+          <div id="animatedDate" class="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-white mb-5">
+            5 de Diciembre, 2022
+          </div>
+
+          <!-- Barra de progreso -->
+          <div class="relative w-full h-2 bg-obsidian-950/90 rounded-full overflow-hidden border border-royal-300/15">
+            <div id="timelineBar" class="timeline-fill h-full w-0 rounded-full"></div>
+          </div>
+
+          <!-- Marcadores de año -->
+          <div class="flex justify-between items-center mt-3 text-xs font-medium text-royal-300/45 px-0.5">
+            <span id="mark-2022" class="transition-colors duration-300 text-white font-semibold">2022</span>
+            <span id="mark-2023" class="transition-colors duration-300">2023</span>
+            <span id="mark-2024" class="transition-colors duration-300">2024</span>
+            <span id="mark-2025" class="transition-colors duration-300">2025</span>
+            <span id="mark-2026" class="transition-colors duration-300">2026</span>
+          </div>
+        </div>
+
+        <!-- Revelación al llegar al 5 de diciembre de 2026 -->
+        <div id="heroReveal" class="hero-reveal w-full flex flex-col items-center">
+          <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-gradient-love leading-tight mb-3">
+            4 Años Juntos
+          </h1>
+
+          <p class="font-editorial italic text-xl sm:text-2xl text-[#f5f0ff]/90 max-w-xl leading-relaxed mb-8">
+            4 años de amor, de risas y de la mejor compañía
+          </p>
+
+          <!-- Botones de acción -->
+          <div class="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+            <a
+              href="#contador"
+              class="btn-love w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 min-h-[48px] rounded-full text-sm sm:text-base font-semibold text-white tracking-wide"
+            >
+              <span>Abrir nuestra historia</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <button
+              id="replayBtn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 min-h-[48px] rounded-full text-xs sm:text-sm font-medium text-royal-300 hover:text-white bg-obsidian-900/75 hover:bg-royal-700/35 border border-royal-300/25 hover:border-crimson-400/50 transition-all duration-300 cursor-pointer"
+            >
+              Repetir animación
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 2: CONTADOR EN TIEMPO REAL (EXACTO DESDE 05/12/2022)
+    ====================================================================== -->
+    <section id="contador" class="w-full max-w-4xl mx-auto px-5 py-16 sm:py-24">
+      <div class="text-center mb-10 reveal-up">
+        <p class="text-xs uppercase tracking-[0.25em] text-crimson-400 font-medium mb-2">En tiempo real</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Nuestro tiempo juntos</h2>
+        <p class="text-sm sm:text-base text-royal-300/80 max-w-lg mx-auto">
+          Desde el 5 de diciembre de 2022, y contando cada segundo contigo
+        </p>
+      </div>
+
+      <!-- Tarjeta del contador: Años, Días, Horas, Minutos, Segundos -->
+      <div class="glass-card rounded-3xl p-5 sm:p-8 reveal-up">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 text-center">
+          <div class="col-span-2 sm:col-span-1 bg-obsidian-950/70 rounded-2xl p-4 border border-royal-300/20">
+            <div id="liveYears" class="font-serif text-3xl sm:text-4xl font-bold text-gradient-love tabular-nums">4</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-royal-300/80 mt-1.5">Años</div>
+          </div>
+
+          <div class="bg-obsidian-950/70 rounded-2xl p-4 border border-royal-300/20">
+            <div id="liveDays" class="font-serif text-3xl sm:text-4xl font-bold text-white tabular-nums">0</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-royal-300/80 mt-1.5">Días</div>
+          </div>
+
+          <div class="bg-obsidian-950/70 rounded-2xl p-4 border border-royal-300/20">
+            <div id="liveHours" class="font-serif text-3xl sm:text-4xl font-bold text-white tabular-nums">00</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-royal-300/80 mt-1.5">Horas</div>
+          </div>
+
+          <div class="bg-obsidian-950/70 rounded-2xl p-4 border border-crimson-500/25">
+            <div id="liveMinutes" class="font-serif text-3xl sm:text-4xl font-bold text-white tabular-nums">00</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-crimson-400/85 mt-1.5">Minutos</div>
+          </div>
+
+          <div class="bg-obsidian-950/70 rounded-2xl p-4 border border-crimson-500/25">
+            <div id="liveSeconds" class="font-serif text-3xl sm:text-4xl font-bold text-crimson-400 tabular-nums">00</div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-crimson-400/85 mt-1.5">Segundos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 3: TARJETAS EDITORIALES INTERACTIVAS (SIN ICONOS GENÉRICOS)
+    ====================================================================== -->
+    <section id="pilares" class="w-full max-w-4xl mx-auto px-5 py-14 sm:py-20">
+      <div class="text-center mb-10 reveal-up">
+        <p class="text-xs uppercase tracking-[0.25em] text-royal-300/80 font-medium mb-2">Lo que somos</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">Cuatro pilares de lo nuestro</h2>
+        <p class="text-xs sm:text-sm text-royal-300/65">Toca cada tarjeta para descubrir un mensaje</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <!-- Tarjeta 01 -->
+        <article class="pillar-card glass-card rounded-3xl p-6 sm:p-7 cursor-pointer select-none reveal-up" tabindex="0">
+          <div class="flex items-baseline justify-between mb-3">
+            <span class="font-editorial text-4xl sm:text-5xl font-semibold text-gradient-love leading-none">01</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-royal-300/60">Toca para leer</span>
+          </div>
+          <div class="accent-line w-14 rounded-full mb-4"></div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white mb-2">Amor Real</h3>
+          <p class="text-sm sm:text-[15px] text-[#f5f0ff]/80 leading-relaxed">
+            Un cariño sincero que ha crecido con cada día desde el 5 de diciembre de 2022.
+          </p>
+          <div class="pillar-extra">
+            <div class="pillar-extra-inner">
+              <p class="pt-4 mt-4 border-t border-royal-300/15 font-editorial italic text-lg text-royal-300 leading-relaxed">
+                “Contigo entendí que amar de verdad se siente como estar en casa, incluso en los días más difíciles.”
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 02 -->
+        <article class="pillar-card glass-card rounded-3xl p-6 sm:p-7 cursor-pointer select-none reveal-up" tabindex="0">
+          <div class="flex items-baseline justify-between mb-3">
+            <span class="font-editorial text-4xl sm:text-5xl font-semibold text-gradient-love leading-none">02</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-royal-300/60">Toca para leer</span>
+          </div>
+          <div class="accent-line w-14 rounded-full mb-4"></div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white mb-2">Mil Risas</h3>
+          <p class="text-sm sm:text-[15px] text-[#f5f0ff]/80 leading-relaxed">
+            Tu alegría convierte cualquier momento cotidiano en un recuerdo que atesoro.
+          </p>
+          <div class="pillar-extra">
+            <div class="pillar-extra-inner">
+              <p class="pt-4 mt-4 border-t border-royal-300/15 font-editorial italic text-lg text-royal-300 leading-relaxed">
+                “No importa qué tan pesado haya sido el día, escuchar tu risa siempre vuelve a poner todo en su lugar.”
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 03 -->
+        <article class="pillar-card glass-card rounded-3xl p-6 sm:p-7 cursor-pointer select-none reveal-up" tabindex="0">
+          <div class="flex items-baseline justify-between mb-3">
+            <span class="font-editorial text-4xl sm:text-5xl font-semibold text-gradient-love leading-none">03</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-royal-300/60">Toca para leer</span>
+          </div>
+          <div class="accent-line w-14 rounded-full mb-4"></div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white mb-2">Compañera de Vida y Escuela</h3>
+          <p class="text-sm sm:text-[15px] text-[#f5f0ff]/80 leading-relaxed">
+            Caminando juntos entre clases, desvelos, metas y sueños compartidos.
+          </p>
+          <div class="pillar-extra">
+            <div class="pillar-extra-inner">
+              <p class="pt-4 mt-4 border-t border-royal-300/15 font-editorial italic text-lg text-royal-300 leading-relaxed">
+                “Admiro tu esfuerzo cada día; compartir esta etapa contigo hace que cada logro valga el doble.”
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 04 -->
+        <article class="pillar-card glass-card rounded-3xl p-6 sm:p-7 cursor-pointer select-none reveal-up" tabindex="0">
+          <div class="flex items-baseline justify-between mb-3">
+            <span class="font-editorial text-4xl sm:text-5xl font-semibold text-gradient-love leading-none">04</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-royal-300/60">Toca para leer</span>
+          </div>
+          <div class="accent-line w-14 rounded-full mb-4"></div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white mb-2">Somos Uno Mismo</h3>
+          <p class="text-sm sm:text-[15px] text-[#f5f0ff]/80 leading-relaxed">
+            El equipo perfecto: dos almas que se entienden, se cuidan y eligen el mismo futuro.
+          </p>
+          <div class="pillar-extra">
+            <div class="pillar-extra-inner">
+              <p class="pt-4 mt-4 border-t border-royal-300/15 font-editorial italic text-lg text-royal-300 leading-relaxed">
+                “Eres mi pareja perfecta y mi persona favorita; contigo quiero celebrar todos los aniversarios que nos faltan.”
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 4: CARTA LARGA Y EMOTIVA
+    ====================================================================== -->
+    <section id="mi-carta" class="w-full max-w-3xl mx-auto px-5 py-16 sm:py-24">
+      <div class="gradient-frame reveal-up">
+        <article class="gradient-frame-inner px-6 py-10 sm:px-12 sm:py-14">
+
+          <header class="text-center mb-10">
+            <p class="text-xs uppercase tracking-[0.26em] text-royal-300/80 mb-2">Para ti, Jaqui</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gradient-love">
+              Cuatro años a tu lado
+            </h2>
+            <div class="accent-line w-20 mx-auto mt-4 rounded-full"></div>
+          </header>
+
+          <div class="space-y-6 text-[15.5px] sm:text-[17px] leading-[1.88] text-[#f5f0ff]/90 font-light">
+
+            <p class="reveal-up">
+              <span class="font-editorial text-2xl sm:text-3xl text-royal-300 italic">Mi amor,</span>
+              si me detengo a mirar atrás, todavía me emociona pensar en todo lo que hemos vivido y construido desde aquel <strong class="text-white font-semibold">5 de diciembre de 2022</strong>. Ese día cambió mi vida para siempre, porque fue el momento en que decidimos empezar a caminar juntos y escribir la historia más bonita que podría haber imaginado.
+            </p>
+
+            <p class="reveal-up">
+              Hoy celebramos <strong class="text-crimson-400 font-semibold">4 años juntos</strong>. Cuatro años llenos de amor verdadero, de risas que curan cualquier cansancio, de miradas cómplices y de una compañía que se siente como paz. No hay palabras suficientes para explicarte cuánto te amo; es un sentimiento que ha crecido con cada abrazo, con cada conversación y con cada instante sencillo que contigo se vuelve inolvidable.
+            </p>
+
+            <p class="reveal-up">
+              Quiero darte las gracias desde lo más profundo de mi corazón por ser parte de mi vida. Gracias por quedarte a mi lado en los momentos felices, pero también en los días complicados, cuando un abrazo tuyo lo arregla todo. Gracias por tu paciencia, por tu forma tan bonita de quererme y por hacerme sentir siempre respaldado, escuchado y amado.
+            </p>
+
+            <p class="reveal-up">
+              Algo que valoro muchísimo es que no solo eres <strong class="text-royal-300 font-semibold">mi compañera de vida</strong>, sino también <strong class="text-royal-300 font-semibold">mi compañera de escuela</strong>. Compartir contigo las clases, los desvelos, los trabajos, el estrés de los exámenes y la satisfacción de cada meta lograda es un regalo enorme. Ver cómo te esfuerzas y crecer juntos en esta etapa me llena de orgullo y me confirma que no existe mejor equipo que nosotros dos.
+            </p>
+
+            <p class="reveal-up">
+              Para mí, <strong class="text-white font-semibold">eres la pareja perfecta</strong>. Nos complementamos, nos cuidamos y nos entendemos tan bien que siento de verdad que <strong class="text-crimson-400 font-semibold">somos uno mismo</strong>. Eres mi lugar seguro, mi tranquilidad y la persona con la que siempre quiero compartir tanto mis mejores logros como mis silencios.
+            </p>
+
+            <blockquote class="reveal-up my-8 py-5 px-6 rounded-2xl bg-obsidian-950/75 border-l-2 border-crimson-500">
+              <p class="font-editorial italic text-xl sm:text-2xl text-royal-300 leading-relaxed">
+                “Después de todo este tiempo, te sigo eligiendo cada día de mi vida.”
+              </p>
+            </blockquote>
+
+            <p class="reveal-up">
+              Estos 4 años son apenas el comienzo de todo lo que quiero vivir contigo. Mi mayor deseo es que sigamos cumpliendo muchísimos aniversarios más, coleccionando recuerdos, superando cualquier reto de la mano y construyendo un futuro hermoso sin soltarnos nunca.
+            </p>
+
+            <p class="reveal-up">
+              Gracias por existir, por elegirme y por hacerme tan feliz. Te amo hoy, mañana y en cada aniversario que nos falte por celebrar.
+            </p>
+          </div>
+
+          <footer class="mt-10 pt-8 border-t border-royal-300/15 text-right reveal-up">
+            <p class="font-editorial italic text-2xl sm:text-3xl text-crimson-400">
+              Siempre tuyo, con todo mi amor.
+            </p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 5: INTERACCIÓN ROMÁNTICA
+    ====================================================================== -->
+    <section id="abrazo" class="w-full max-w-2xl mx-auto px-5 py-12 sm:py-16 text-center reveal-up">
+      <div class="glass-card rounded-3xl p-7 sm:p-10">
+        <p class="text-xs uppercase tracking-[0.24em] text-royal-300/75 mb-3">Un detalle para ti</p>
+
+        <p id="loveMessage" class="font-editorial italic text-2xl sm:text-3xl text-white min-h-[72px] flex items-center justify-center leading-snug mb-7 transition-opacity duration-300">
+          Toca el botón para recibir un abrazo y celebrar nuestro amor.
+        </p>
+
+        <button
+          id="sendLoveBtn"
+          type="button"
+          class="btn-love inline-flex items-center justify-center gap-2.5 px-8 py-3.5 min-h-[48px] rounded-full text-sm sm:text-base font-semibold text-white tracking-wide cursor-pointer select-none"
+        >
+          <span>Toca para enviar un abrazo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 6: CIERRE CON ESPACIO PARA FOTO, NOMBRES Y FECHA
+    ====================================================================== -->
+    <footer id="cierre" class="w-full max-w-3xl mx-auto px-5 pt-12 pb-24 text-center reveal-up">
+      <div class="accent-line w-24 mx-auto rounded-full mb-12 opacity-75"></div>
+
+      <!-- Marco elegante reservado para la foto de Neyzer y Jaqui -->
+      <div class="max-w-md mx-auto mb-9">
+        <div class="gradient-frame">
+          <div class="gradient-frame-inner p-2.5 sm:p-3">
+            <div class="relative w-full aspect-[4/5] sm:aspect-[4/3] rounded-[1.25rem] overflow-hidden bg-obsidian-950">
+
+              <!--
+                ======================================================================
+                INSTRUCCIONES PARA PONER TU FOTO:
+                1. Guarda tu foto favorita en la misma carpeta que este archivo index.html.
+                2. Cámbiale el nombre a tu foto por "nuestra-foto.jpg"
+                   (o cambia el texto dentro de src="..." por el nombre exacto de tu archivo,
+                   por ejemplo: src="foto-aniversario.png").
+                ======================================================================
+              -->
+              <img
+                id="foto-pareja"
+                src="nuestra-foto.jpg"
+                alt="Neyzer y Jaqui"
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                onerror="this.style.display='none'; document.getElementById('foto-placeholder').classList.remove('hidden');"
+              />
+
+              <!-- Estado visual elegante mientras aún no se agrega la foto -->
+              <div
+                id="foto-placeholder"
+                class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#140d21] via-[#0e0b14] to-[#1d0b14]"
+              >
+                <div class="w-16 h-16 rounded-full border border-royal-300/30 flex items-center justify-center mb-4 bg-obsidian-900/70">
+                  <span class="font-editorial italic text-2xl text-gradient-love">N &amp; J</span>
+                </div>
+                <p class="font-serif text-base sm:text-lg text-white/90 mb-1">
+                  Espacio reservado para nuestra foto
+                </p>
+                <p class="text-xs text-royal-300/65 max-w-[240px]">
+                  Reemplaza <span class="text-crimson-400">nuestra-foto.jpg</span> en el código cuando estés listo
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nombres y fecha -->
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-gradient-love tracking-tight mb-3">
+        Neyzer y Jaqui
+      </h2>
+
+      <p class="text-sm sm:text-base uppercase tracking-[0.22em] text-royal-300/90 font-medium mb-3">
+        5 de Diciembre • 2022 — 2026
+      </p>
+
+      <p class="font-editorial italic text-xl sm:text-2xl text-crimson-400/90">
+        Por muchos aniversarios más
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- =======================================================================
+       JAVASCRIPT: PARTÍCULAS, INTRO ANIMADA, CONTADOR REAL Y TARJETAS
+  ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+         1. CANVAS DE PARTÍCULAS SUTILES EN MORADO Y ROJO + LLUVIA DE CORAZONES
+      --------------------------------------------------------------------- */
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const ambientParticles = [];
+      const burstParticles = [];
+      const AMBIENT_COUNT = 46;
+
+      const PALETTE = ['#6d28d9', '#9333ea', '#c084fc', '#dc2626', '#e11d48', '#ff3b5c'];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createAmbientParticle(randomY = true) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 15,
+          size: 1.1 + Math.random() * 2.2,
+          speedY: 0.16 + Math.random() * 0.4,
+          speedX: (Math.random() - 0.5) * 0.22,
+          alpha: 0.18 + Math.random() * 0.5,
+          color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+          phase: Math.random() * Math.PI * 2,
+          phaseSpeed: 0.01 + Math.random() * 0.018,
+        };
+      }
+
+      function initAmbientParticles() {
+        ambientParticles.length = 0;
+        for (let i = 0; i < AMBIENT_COUNT; i++) {
+          ambientParticles.push(createAmbientParticle(true));
+        }
+      }
+
+      function drawHeart(x, y, size, color, alpha, rotation = 0) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 10;
+
+        ctx.beginPath();
+        const topCurve = size * 0.3;
+        ctx.moveTo(0, topCurve);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurve);
+        ctx.bezierCurveTo(-size / 2, (size + topCurve) / 2, 0, (size + topCurve) / 1.4, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurve) / 1.4, size / 2, (size + topCurve) / 2, size / 2, topCurve);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurve);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnHeartShower(count = 42) {
+        for (let i = 0; i < count; i++) {
+          burstParticles.push({
+            x: Math.random() * width,
+            y: height + 10 + Math.random() * 140,
+            vx: (Math.random() - 0.5) * 2.0,
+            vy: -(3.6 + Math.random() * 4.4),
+            gravity: 0.014,
+            size: 7 + Math.random() * 10,
+            color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+            alpha: 1,
+            decay: 0.0065 + Math.random() * 0.005,
+            rotation: (Math.random() - 0.5) * 0.5,
+            vRot: (Math.random() - 0.5) * 0.03,
+            isHeart: Math.random() < 0.8,
+          });
+        }
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const p = ambientParticles[i];
+          p.phase += p.phaseSpeed;
+          p.y -= p.speedY;
+          p.x += p.speedX + Math.sin(p.phase) * 0.2;
+
+          if (p.y < -20) {
+            ambientParticles[i] = createAmbientParticle(false);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += b.gravity;
+          b.rotation += b.vRot;
+          b.alpha -= b.decay;
+
+          if (b.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          if (b.isHeart) {
+            drawHeart(b.x, b.y, b.size, b.color, b.alpha, b.rotation);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = b.alpha;
+            ctx.fillStyle = b.color;
+            ctx.shadowColor = b.color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.size * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      /* ---------------------------------------------------------------------
+         2. ANIMACIÓN INICIAL DE FECHAS (5 DIC 2022 -> 5 DIC 2026)
+      --------------------------------------------------------------------- */
+      const START_DATE = new Date(2022, 11, 5, 0, 0, 0);
+      const END_DATE = new Date(2026, 11, 5, 0, 0, 0);
+      const ANIMATION_DURATION = 4800;
+
+      const MONTHS_ES = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+      ];
+
+      const animatedDateEl = document.getElementById('animatedDate');
+      const timelineBarEl = document.getElementById('timelineBar');
+      const milestoneBadgeEl = document.getElementById('milestoneBadge');
+      const heroRevealEl = document.getElementById('heroReveal');
+      const replayBtn = document.getElementById('replayBtn');
+
+      const yearMarks = {
+        2022: document.getElementById('mark-2022'),
+        2023: document.getElementById('mark-2023'),
+        2024: document.getElementById('mark-2024'),
+        2025: document.getElementById('mark-2025'),
+        2026: document.getElementById('mark-2026'),
+      };
+
+      let timelineRaf = null;
+
+      function formatSpanishDate(dateObj) {
+        return `${dateObj.getDate()} de ${MONTHS_ES[dateObj.getMonth()]}, ${dateObj.getFullYear()}`;
+      }
+
+      function highlightYearMarker(year) {
+        Object.keys(yearMarks).forEach((y) => {
+          const el = yearMarks[y];
+          if (Number(y) <= year) {
+            el.classList.add('text-white', 'font-semibold');
+            el.classList.remove('text-royal-300/45');
+          } else {
+            el.classList.remove('text-white', 'font-semibold');
+            el.classList.add('text-royal-300/45');
+          }
+        });
+      }
+
+      function runTimelineAnimation() {
+        if (timelineRaf) cancelAnimationFrame(timelineRaf);
+        heroRevealEl.classList.remove('show');
+        timelineBarEl.style.width = '0%';
+        animatedDateEl.textContent = '5 de Diciembre, 2022';
+        milestoneBadgeEl.textContent = 'El comienzo de nuestra historia';
+        highlightYearMarker(2022);
+
+        const startTime = performance.now();
+        const startMs = START_DATE.getTime();
+        const endMs = END_DATE.getTime();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const rawProgress = Math.min(elapsed / ANIMATION_DURATION, 1);
+          const progress = rawProgress < 0.5
+            ? 4 * rawProgress * rawProgress * rawProgress
+            : 1 - Math.pow(-2 * rawProgress + 2, 3) / 2;
+
+          const currentMs = startMs + (endMs - startMs) * progress;
+          const currentDate = new Date(currentMs);
+
+          animatedDateEl.textContent = rawProgress === 1
+            ? '5 de Diciembre, 2026'
+            : formatSpanishDate(currentDate);
+          timelineBarEl.style.width = `${(progress * 100).toFixed(2)}%`;
+
+          highlightYearMarker(currentDate.getFullYear());
+
+          if (progress >= 0.25 && progress < 0.5) {
+            milestoneBadgeEl.textContent = 'Año 1 · Primeros recuerdos';
+          } else if (progress >= 0.5 && progress < 0.75) {
+            milestoneBadgeEl.textContent = 'Año 2 · Creciendo juntos';
+          } else if (progress >= 0.75 && progress < 0.99) {
+            milestoneBadgeEl.textContent = 'Año 3 · Más fuertes que nunca';
+          } else if (rawProgress === 1) {
+            milestoneBadgeEl.textContent = 'Año 4 · 5 de Diciembre, 2026';
+          }
+
+          if (rawProgress < 1) {
+            timelineRaf = requestAnimationFrame(step);
+          } else {
+            spawnHeartShower(26);
+            setTimeout(() => {
+              heroRevealEl.classList.add('show');
+            }, 160);
+          }
+        }
+
+        timelineRaf = requestAnimationFrame(step);
+      }
+
+      replayBtn.addEventListener('click', runTimelineAnimation);
+
+      /* ---------------------------------------------------------------------
+         3. CONTADOR EN TIEMPO REAL EXACTO (AÑOS + DÍAS DESDE ÚLTIMO 5 DE DIC)
+      --------------------------------------------------------------------- */
+      const liveYearsEl = document.getElementById('liveYears');
+      const liveDaysEl = document.getElementById('liveDays');
+      const liveHoursEl = document.getElementById('liveHours');
+      const liveMinutesEl = document.getElementById('liveMinutes');
+      const liveSecondsEl = document.getElementById('liveSeconds');
+
+      function updateLiveCounter() {
+        const now = new Date();
+        const startYear = 2022;
+        const annivMonth = 11; // Diciembre (0 = Enero, 11 = Diciembre)
+        const annivDay = 5;
+
+        let years = now.getFullYear() - startYear;
+        let lastAnniv = new Date(now.getFullYear(), annivMonth, annivDay, 0, 0, 0);
+
+        // Si aún no llega el 5 de diciembre de este año, tomamos el del año anterior
+        if (now < lastAnniv) {
+          years -= 1;
+          lastAnniv = new Date(now.getFullYear() - 1, annivMonth, annivDay, 0, 0, 0);
+        }
+
+        const diffMs = Math.max(0, now.getTime() - lastAnniv.getTime());
+        const totalSeconds = Math.floor(diffMs / 1000);
+
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        liveYearsEl.textContent = Math.max(0, years);
+        liveDaysEl.textContent = days;
+        liveHoursEl.textContent = String(hours).padStart(2, '0');
+        liveMinutesEl.textContent = String(minutes).padStart(2, '0');
+        liveSecondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      /* ---------------------------------------------------------------------
+         4. INTERACCIÓN EN TARJETAS EDITORIALES (TOQUE EN MÓVIL)
+      --------------------------------------------------------------------- */
+      const pillarCards = document.querySelectorAll('.pillar-card');
+      pillarCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-open');
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         5. BOTÓN DE ABRAZO / CELEBRACIÓN CON MENSAJES CARIÑOSOS
+      --------------------------------------------------------------------- */
+      const LOVE_MESSAGES = [
+        'Un abrazo enorme para recordarte cuánto te amo, Jaqui.',
+        'Gracias por estos 4 años maravillosos a mi lado.',
+        'Eres mi compañera de vida, de escuela y de todos mis sueños.',
+        'Somos uno mismo: hoy, mañana y siempre.',
+        'Te sigo eligiendo cada día de mi vida.',
+        'Por muchos aniversarios más juntos, mi amor.'
+      ];
+
+      let msgIndex = 0;
+      const sendLoveBtn = document.getElementById('sendLoveBtn');
+      const loveMessageEl = document.getElementById('loveMessage');
+
+      sendLoveBtn.addEventListener('click', () => {
+        spawnHeartShower(42);
+        loveMessageEl.style.opacity = '0';
+        setTimeout(() => {
+          loveMessageEl.textContent = LOVE_MESSAGES[msgIndex];
+          msgIndex = (msgIndex + 1) % LOVE_MESSAGES.length;
+          loveMessageEl.style.opacity = '1';
+        }, 200);
+      });
+
+      /* ---------------------------------------------------------------------
+         6. APARICIÓN SUAVE AL HACER SCROLL
+      --------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ---------------------------------------------------------------------
+         7. INICIALIZACIÓN AL CARGAR LA PÁGINA
+      --------------------------------------------------------------------- */
+      window.addEventListener('resize', resizeCanvas);
+
+      window.onload = function () {
+        resizeCanvas();
+        initAmbientParticles();
+        animateCanvas();
+        updateLiveCounter();
+        setInterval(updateLiveCounter, 1000);
+        setTimeout(runTimelineAnimation, 320);
+      };
+    })();
+  </script>
+</body>
+</html>
